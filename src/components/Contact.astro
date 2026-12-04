@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+---
+<section id="contact" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 pb-16">
+  <div class="contact-card relative overflow-hidden rounded-[2rem] border border-line">
+    <canvas data-mesh data-seed="41" data-fade="false" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent light:from-white/70 light:via-white/30" aria-hidden="true"></div>
+    <div class="relative grid gap-12 p-8 md:grid-cols-[1.2fr_1fr] md:p-16">
+      <div>
+        <h2 class="text-4xl leading-[1.05] font-semibold tracking-tight text-white md:text-6xl light:text-[#16141d]">
+          More ways to find me
+        </h2>
+        <a href={`mailto:${site.email}`} class="mt-8 inline-flex items-center gap-2 text-lg text-white/90 underline decoration-white/30 underline-offset-4 transition hover:decoration-white light:text-black/80 light:decoration-black/30">
+          <Icon name="mail" class="size-5" /> {site.email}
+        </a>
+      </div>
+      <ul class="flex flex-col justify-end gap-3">
+        {site.links.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener" class="group flex items-center justify-between rounded-2xl border border-white/15 bg-black/25 px-5 py-4 text-white backdrop-blur-md transition hover:bg-black/40 light:border-black/10 light:bg-white/50 light:text-black light:hover:bg-white/80">
+              <span class="flex items-center gap-3"><Icon name={l.icon} /> {l.label}</span>
+              <Icon name="arrow" class="size-4 opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={site.resume} download class="flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-4 font-medium text-black transition hover:scale-[1.02] light:bg-[#16141d] light:text-white">
+            <Icon name="download" class="size-4" /> Download résumé
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact .contact-card { background: linear-gradient(120deg, #1b1464, #7c3aed 40%, #ff4d6d 75%, #ff9f43); }
+</style>

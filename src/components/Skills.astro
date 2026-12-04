@@ -1,0 +1,61 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { pipeline } from "../data/site";
+import { slug } from "../lib";
+---
+<section id="about" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-28 md:py-40">
+  <SectionHeading
+    title="I work across the whole data pipeline."
+    subtitle="From raw sources to the decision a business makes with them. Each stage lists the tools I use there and the projects where you can see it."
+  />
+
+  <ol class="pipeline relative grid gap-12 lg:grid-cols-5 lg:gap-8">
+    <span class="pipe-line" aria-hidden="true"></span>
+    {pipeline.map((s, i) => (
+      <li class="relative pl-10 lg:pl-0 lg:pt-14">
+        <span class="node" style={`--t:${i / (pipeline.length - 1)}`} aria-hidden="true"></span>
+        <h3 class="text-2xl font-semibold tracking-tight">{s.stage}</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
+        <ul class="mt-5 flex flex-wrap gap-1.5">
+          {s.tools.map((t) => <li class="rounded-md bg-fg/[0.06] px-2 py-1 text-[13px]">{t}</li>)}
+        </ul>
+        {s.projects.length > 0 && (
+          <p class="mt-5 text-[13px] leading-relaxed text-muted">
+            Seen in{" "}
+            {s.projects.map((p, j) => (
+              <>
+                <a href={`#${slug(p)}`} class="text-fg underline decoration-fg/25 underline-offset-[3px] transition hover:decoration-accent">{p}</a>
+                {j < s.projects.length - 1 ? ", " : ""}
+              </>
+            ))}
+          </p>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .pipe-line {
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(to bottom, #ff9f43, #ff4d6d, #7c3aed, #14d8c4);
+    border-radius: 2px;
+    opacity: 0.8;
+  }
+  .node {
+    position: absolute;
+    left: 0; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid color-mix(in oklab, #ff4d6d calc((1 - var(--t)) * 100%), #14d8c4);
+  }
+  @media (min-width: 1024px) {
+    .pipe-line {
+      left: 8px; right: 0; top: 7px; bottom: auto; width: auto; height: 2px;
+      background: linear-gradient(to right, #ff9f43, #ff4d6d, #7c3aed, #14d8c4);
+    }
+    .node { top: 0; }
+  }
+</style>

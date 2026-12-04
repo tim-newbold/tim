@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+}
+
+:root {
+  --bg: #07070c;
+  --fg: #f4f2ee;
+  --muted: #9b98a6;
+  --line: rgb(255 255 255 / 0.09);
+  --card: rgb(255 255 255 / 0.035);
+  --accent: #ff6b5e;
+  --accent-2: #a78bfa;
+  --grad: linear-gradient(100deg, #ff9f43, #ff4d6d 40%, #a78bfa 75%, #14d8c4);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --fg: #16141d;
+  --muted: #5f5b6b;
+  --line: rgb(22 20 29 / 0.1);
+  --card: rgb(255 255 255 / 0.6);
+  --accent: #e11d48;
+  --accent-2: #6d28d9;
+  --grad: linear-gradient(100deg, #ea580c, #e11d48 40%, #7c3aed 75%, #0d9488);
+  color-scheme: light;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+
+/* Canvas fades in once the first WebGL frame is drawn; the CSS gradient underneath is the fallback. */
+canvas[data-mesh] { opacity: 0; transition: opacity 1.2s ease; }
+canvas[data-mesh].is-ready { opacity: 1; }

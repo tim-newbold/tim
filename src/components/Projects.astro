@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import SectionHeading from "./SectionHeading.astro";
+import Icon from "./Icon.astro";
+import { projects } from "../data/projects";
+import { slug } from "../lib";
+
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+<section id="projects" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-28 md:py-40">
+  <SectionHeading title="Selected projects" subtitle="Models I've trained and data I've dug into, mostly in Python." />
+
+  <div class="flex flex-col gap-24 md:gap-32">
+    {featured.map((p, i) => (
+      <article id={slug(p.title)} class="grid scroll-mt-24 items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div class={`overflow-hidden rounded-2xl border border-line ${i % 2 ? "md:order-2" : ""}`}>
+          <Image src={p.featured!.image} alt={p.featured!.alt} widths={[600, 1200]} sizes="(min-width: 768px) 540px, 100vw" class="aspect-[4/3] w-full object-cover" />
+        </div>
+        <div>
+          <h3 class="text-3xl font-semibold tracking-tight text-balance md:text-4xl">{p.title}</h3>
+          <dl class="mt-8 grid gap-6">
+            <div><dt class="text-sm text-muted">Problem</dt><dd class="mt-1 text-lg leading-relaxed">{p.featured!.problem}</dd></div>
+            <div><dt class="text-sm text-muted">Approach</dt><dd class="mt-1 text-lg leading-relaxed">{p.featured!.approach}</dd></div>
+            {p.featured!.result && (
+              <div><dt class="text-sm text-muted">Result</dt><dd class="mt-1 text-2xl font-semibold">{p.featured!.result}</dd></div>
+            )}
+          </dl>
+          <p class="mt-8 text-sm text-muted">Built with {p.stack.join(", ")}</p>
+          {p.href && (
+            <a href={p.href} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-2.5 text-sm font-medium transition hover:bg-fg hover:text-bg">
+              View code on GitHub <Icon name="arrow" class="size-4" />
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h3 class="mt-28 mb-4 text-xl font-semibold tracking-tight">More projects</h3>
+  <ul class="border-t border-line">
+    {rest.map((p) => (
+      <li id={slug(p.title)} class="scroll-mt-24 border-b border-line">
+        <div class="group relative grid gap-2 py-6 md:grid-cols-[1.1fr_1.6fr_1fr_auto] md:items-baseline md:gap-8">
+          <h4 class="text-lg font-medium">
+            {p.href ? <a href={p.href} target="_blank" rel="noopener" class="after:absolute after:inset-0 after:content-['']">{p.title}</a> : p.title}
+          </h4>
+          <p class="text-muted">{p.summary}</p>
+          <p class="text-sm text-muted">{p.stack.join(", ")}</p>
+          <p class="text-sm whitespace-nowrap">
+            {p.href ? <span class="inline-flex items-center gap-1 transition group-hover:text-accent">Code <Icon name="arrow" class="size-4" /></span> : <span class="text-muted">Code coming soon</span>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
