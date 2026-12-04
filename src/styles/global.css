@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+}
+
+:root {
+  --bg: #07070c;
+  --fg: #f4f2ee;
+  --muted: #9b98a6;
+  --line: rgb(255 255 255 / 0.09);
+  --card: rgb(255 255 255 / 0.035);
+  --accent: #ff6b5e;
+  --accent-2: #a78bfa;
+  --grad: linear-gradient(100deg, #ff9f43, #ff4d6d 40%, #a78bfa 75%, #14d8c4);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --fg: #16141d;
+  --muted: #5f5b6b;
+  --line: rgb(22 20 29 / 0.1);
+  --card: rgb(255 255 255 / 0.6);
+  --accent: #e11d48;
+  --accent-2: #6d28d9;
+  --grad: linear-gradient(100deg, #ea580c, #e11d48 40%, #7c3aed 75%, #0d9488);
+  color-scheme: light;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Canvas fades in once the first WebGL frame is drawn; the CSS gradient underneath is the fallback. */
+canvas[data-mesh] { opacity: 0; transition: opacity 1.2s ease; }
+canvas[data-mesh].is-ready { opacity: 1; }
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Cursor spotlight on cards */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 107 94 / 0.16), rgb(167 139 250 / 0.08) 40%, transparent 70%);
+}
+.spotlight:hover::before { opacity: 1; }

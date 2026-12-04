@@ -1,48 +1,48 @@
-# 💼 Tim Newbold – Portfolio Website (Flask)
+# Tim Newbold – Portfolio Website
 
-Welcome to my personal portfolio site, built using Python and Flask. This site serves as a central hub for showcasing my professional background, technical projects, and data-driven work—all in a clean, responsive layout.
+Personal portfolio for [tim-newbold.com](https://www.tim-newbold.com), rebuilt with Astro (it was originally a Flask app).
 
-> 📍 **Tech-Stack**: Flask · Python · Jinja2 · HTML/CSS · Bootstrap
-> 🎯 **Purpose**: Personal branding, project showcase, professional landing page
+**Stack:** Astro · Tailwind CSS v4 · TypeScript · a WebGL gradient-mesh hero (no 3D library, ~6 KB)
 
----
+## Editing content
 
-## 🌐 Live Demo
+Everything on the page comes from two files, so there's no HTML to touch for routine updates:
 
-🔗 [Visit tim-newbold.com](https://www.tim-newbold.com)  
+| What | Where |
+| --- | --- |
+| Name, intro, email, links, skills, work history | `src/data/site.ts` |
+| Projects (image, tags, link) | `src/data/projects.ts` |
+| Project images | `src/assets/images/` (resized and converted to WebP at build time) |
+| Résumé PDF | `public/Resume - Tim Newbold.pdf` |
 
+Project filter buttons are generated from the tags you use. Leave a project's `href` out to show "Coming soon".
 
----
-
-## 🧭 Sections Overview
-
-### 🖐️ Introduction  
-Quick snapshot of who I am, what I do, and my—data analytics, machine learning, and solutions experience.
-
-### 📖 About  
-A deeper dive into my background: my experience in data & analytics, data engineering.
-
-### 🧠 Work History  
-An interactive timeline of my career journey, highlighting roles, responsibilities, and accomplishments. Built using structured data for easy updates.
-
-### 💻 Projects  
-Portfolio of technical work, including:
-- Machine learning models
-- Python ETL pipelines
-- Flask-based apps
-- Tableau & Power BI dashboards
-
-Each project links out to its GitHub repo or live demo.
-
-
-## 📦 Folder Structure
+## Running locally
 
 ```bash
-📁 /portfolio-flask
-│
-├── app.py                # Main Flask app
-├── templates/            # Jinja2 HTML templates
-├── static/               # CSS, JS, images
-├── data/                 # JSON or CSV files (work history, projects)
-├── requirements.txt      # Python dependencies
-└── README.md             # You're here!
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+npm run preview  # serve the built site
+```
+
+## Hero visual
+
+`src/scripts/gradient-mesh.ts` renders an animated gradient mesh (domain-warped simplex noise blending five colours) into any `<canvas data-mesh>`. It follows the cursor, swaps palettes with the light/dark toggle, pauses when off screen or in a background tab, draws a single still frame for `prefers-reduced-motion`, and falls back to a CSS gradient without WebGL. Palette colours live at the top of that file.
+
+## Deploying
+
+The build output is plain static files in `dist/`, so any static host works. Cloudflare Pages, Vercel and Netlify all detect Astro automatically: connect the repo, keep the defaults (`npm run build`, output `dist`), then point `tim-newbold.com` at it.
+
+## Structure
+
+```
+src/
+  components/   Header, Hero, Skills, Work, Projects, Contact
+  data/         site.ts, projects.ts  ← content
+  layouts/      Base.astro (meta, theme bootstrap)
+  pages/        index.astro
+  scripts/      gradient-mesh.ts
+  styles/       global.css (palette + theme tokens)
+public/         favicon, résumé
+```

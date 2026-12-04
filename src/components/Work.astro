@@ -1,0 +1,31 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { jobs } from "../data/site";
+---
+<section id="work" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-28 md:py-40">
+  <SectionHeading index="02" title="Work History" subtitle="This is my professional path, showcasing my growth and experience over the years.">
+    A decade-plus of turning data into <span class="font-serif font-normal italic grad-text">decisions</span>.
+  </SectionHeading>
+
+  <ol class="relative">
+    <span class="timeline-line absolute top-2 bottom-2 left-[7px] w-px md:left-[calc(12rem+7px)]" aria-hidden="true"></span>
+    {jobs.map((j, i) => (
+      <li class="relative grid gap-2 pb-14 pl-10 last:pb-0 md:grid-cols-[12rem_1fr] md:gap-0 md:pl-0" data-reveal style={`--i:${i}`}>
+        <p class="font-mono text-sm text-muted md:pt-1 md:pr-10 md:text-right">{j.years}</p>
+        <div class="relative md:pl-12">
+          <span class="absolute top-1.5 -left-10 size-[15px] rounded-full border-2 border-bg bg-accent shadow-[0_0_0_4px_var(--line)] md:-left-[5px]" aria-hidden="true"></span>
+          <h3 class="text-xl font-semibold tracking-tight md:text-2xl">{j.title}</h3>
+          <p class="mt-1 text-accent-2">{j.org}</p>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">{j.body}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {j.tags.map((t) => <li class="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{t}</li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline-line { background: linear-gradient(to bottom, var(--accent), var(--accent-2) 50%, transparent); }
+</style>
