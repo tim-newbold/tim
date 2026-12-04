@@ -1,31 +1,120 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
 import { jobs } from "../data/site";
+
+const min = Math.min(...jobs.map((j) => j.start));
+const max = Math.max(...jobs.map((j) => j.end));
+const span = max - min;
+const years = Array.from({ length: span + 1 }, (_, i) => min + i);
+const pct = (y: number) => ((y - min) / span) * 100;
+
+const work = jobs.filter((j) => j.kind !== "education").sort((a, b) => a.start - b.start);
+const edu = jobs.filter((j) => j.kind === "education");
+const rows = [...work, ...edu];
+const selected = rows.reduce((a, b) => (b.end - b.start > a.end - a.start ? b : a), rows[0]);
+const short = (o: string) => o.replace("MIT Professional Education", "MIT").replace("Algonquin Studios", "Algonquin");
 ---
 <section id="work" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-28 md:py-40">
-  <SectionHeading index="02" title="Work History" subtitle="This is my professional path, showcasing my growth and experience over the years.">
-    A decade-plus of turning data into <span class="font-serif font-normal italic grad-text">decisions</span>.
-  </SectionHeading>
+  <SectionHeading
+    title={`${max - min} years of software, analytics and data.`}
+    subtitle="Each bar is a role, sized by how long I was there. Select one to read about it."
+  />
 
-  <ol class="relative">
-    <span class="timeline-line absolute top-2 bottom-2 left-[7px] w-px md:left-[calc(12rem+7px)]" aria-hidden="true"></span>
-    {jobs.map((j, i) => (
-      <li class="relative grid gap-2 pb-14 pl-10 last:pb-0 md:grid-cols-[12rem_1fr] md:gap-0 md:pl-0" data-reveal style={`--i:${i}`}>
-        <p class="font-mono text-sm text-muted md:pt-1 md:pr-10 md:text-right">{j.years}</p>
-        <div class="relative md:pl-12">
-          <span class="absolute top-1.5 -left-10 size-[15px] rounded-full border-2 border-bg bg-accent shadow-[0_0_0_4px_var(--line)] md:-left-[5px]" aria-hidden="true"></span>
-          <h3 class="text-xl font-semibold tracking-tight md:text-2xl">{j.title}</h3>
-          <p class="mt-1 text-accent-2">{j.org}</p>
-          <p class="mt-4 max-w-2xl leading-relaxed text-muted">{j.body}</p>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {j.tags.map((t) => <li class="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{t}</li>)}
-          </ul>
+  <div class="career" style={`--cols:${span}`}>
+    <div class="relative" role="group" aria-label="Career timeline">
+      <!-- year gridlines -->
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        {years.map((y) => <span class="gridline" style={`left:${pct(y)}%`}></span>)}
+      </div>
+
+      <ul class="relative flex flex-col gap-3 py-2">
+        {rows.map((j, i) => {
+          const left = pct(j.start), width = pct(j.end) - pct(j.start);
+          const labelPos = width >= 22 ? "inside" : left + width > 80 ? "before" : "after";
+          return (
+            <li class={`relative h-11 ${j.kind === "education" ? "mt-6" : ""}`}>
+              <button
+                type="button"
+                class={`bar bar-${j.kind} label-${labelPos}`}
+                style={`left:${left}%;width:${width}%`}
+                aria-pressed={String(j === selected)}
+                aria-controls={`job-${i}`}
+                data-job={i}
+              >
+                <span class="label">{short(j.org)}</span>
+                <span class="sr-only">, {j.title}, {j.start} to {j.end}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="relative mt-3 h-6 text-xs text-muted tabular-nums" aria-hidden="true">
+      {years.map((y, i) => (
+        <span class={`absolute -translate-x-1/2 ${i % 2 ? "max-md:hidden" : ""}`} style={`left:${pct(y)}%`}>{y}</span>
+      ))}
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-5 text-sm text-muted">
+      <span class="flex items-center gap-2"><i class="swatch bar-engineering"></i>Software engineering</span>
+      <span class="flex items-center gap-2"><i class="swatch bar-analytics"></i>Data and analytics</span>
+      <span class="flex items-center gap-2"><i class="swatch bar-education"></i>Education</span>
+    </div>
+  </div>
+
+  <div class="mt-12 border-t border-line pt-10">
+    {rows.map((j, i) => (
+      <article id={`job-${i}`} class="grid gap-6 md:grid-cols-[1fr_1.4fr] md:gap-16" hidden={j !== selected} data-panel={i}>
+        <div>
+          <p class="text-muted tabular-nums">{j.start} to {j.end}</p>
+          <h3 class="mt-2 text-3xl font-semibold tracking-tight">{j.title}</h3>
+          <p class="mt-1 text-lg">{j.org}</p>
         </div>
-      </li>
+        <div>
+          <p class="text-lg leading-relaxed text-muted">{j.body}</p>
+          {j.impact && <p class="mt-5 border-l-2 border-accent pl-4 text-lg">{j.impact}</p>}
+          <p class="mt-6 text-sm text-muted">Worked with {j.tags.join(", ")}</p>
+        </div>
+      </article>
     ))}
-  </ol>
+  </div>
 </section>
 
 <style>
-  .timeline-line { background: linear-gradient(to bottom, var(--accent), var(--accent-2) 50%, transparent); }
+  .gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .bar {
+    position: absolute; top: 0; height: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    isolation: isolate;
+  }
+  /* Dim the fill, not the label, for unselected bars. */
+  .bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bg); opacity: 0.45; z-index: -1; transition: opacity 0.2s; }
+  .bar { z-index: 0; }
+  .bar:hover::after, .bar[aria-pressed="true"]::after { opacity: 0; }
+  .bar[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+  .bar:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .bar-analytics { background: linear-gradient(90deg, #ff9f43, #ff4d6d); }
+  .bar-engineering { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+  .bar-education {
+    background: repeating-linear-gradient(135deg, #14d8c4 0 6px, color-mix(in oklab, #14d8c4 35%, transparent) 6px 12px);
+  }
+  .label { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.9rem; font-weight: 500; }
+  .label-inside .label { left: 12px; color: #fff; }
+  .label-after .label { left: calc(100% + 10px); color: var(--fg); }
+  .label-before .label { right: calc(100% + 10px); color: var(--fg); }
+  .swatch { display: inline-block; width: 18px; height: 10px; border-radius: 3px; }
 </style>
+
+<script>
+  const bars = document.querySelectorAll<HTMLButtonElement>("[data-job]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+  bars.forEach((bar) =>
+    bar.addEventListener("click", () => {
+      bars.forEach((b) => b.setAttribute("aria-pressed", String(b === bar)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== bar.dataset.job));
+    }),
+  );
+</script>

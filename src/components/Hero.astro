@@ -8,7 +8,7 @@ import { site } from "../data/site";
   <canvas data-mesh data-seed="0" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
 
   <div class="relative mx-auto w-full max-w-6xl px-6">
-    <p class="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-white/80 uppercase backdrop-blur-md light:border-black/10 light:bg-white/40 light:text-black/70" style="--d:0">
+    <p class="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-1.5 text-sm text-white/85 backdrop-blur-md light:border-black/10 light:bg-white/40 light:text-black/70" style="--d:0">
       <span class="size-1.5 rounded-full bg-[#14d8c4] shadow-[0_0_10px_#14d8c4]"></span>
       {site.role}
     </p>
@@ -20,7 +20,7 @@ import { site } from "../data/site";
     </p>
     <div class="hero-in mt-10 flex flex-wrap gap-3" style="--d:3">
       <a href="#projects" class="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:scale-[1.03] light:bg-[#16141d] light:text-white">
-        View projects <Icon name="arrow" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        See my projects
       </a>
       <a href={site.resume} download class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15 light:border-black/15 light:bg-white/40 light:text-black">
         <Icon name="download" class="size-4" /> Download résumé
@@ -28,10 +28,6 @@ import { site } from "../data/site";
     </div>
   </div>
 
-  <a href="#about" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-white/60 uppercase md:flex light:text-black/50" aria-label="Scroll to about">
-    Scroll
-    <span class="scroll-line block h-10 w-px bg-current"></span>
-  </a>
 </section>
 
 <style>
@@ -53,11 +49,8 @@ import { site } from "../data/site";
     animation-delay: calc(150ms + var(--d) * 120ms);
   }
   @keyframes hero-in { to { opacity: 1; transform: none; filter: none; } }
-  .scroll-line { transform-origin: top; animation: scroll-line 2.2s ease-in-out infinite; }
-  @keyframes scroll-line { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
   @media (prefers-reduced-motion: reduce) {
     .hero-in { animation: none; opacity: 1; transform: none; filter: none; }
-    .scroll-line { animation: none; }
   }
 </style>
 

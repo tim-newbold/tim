@@ -1,13 +1,8 @@
 ---
-interface Props { index: string; title: string; subtitle?: string }
-const { index, title, subtitle } = Astro.props;
+interface Props { title: string; subtitle?: string }
+const { title, subtitle } = Astro.props;
 ---
-<div class="mb-12 md:mb-16" data-reveal>
-  <p class="mb-4 font-mono text-xs tracking-[0.2em] text-muted uppercase">
-    <span class="text-accent">{index}</span> <span class="mx-2 opacity-40">/</span> {title}
-  </p>
-  <h2 class="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">
-    <slot />
-  </h2>
-  {subtitle && <p class="mt-5 max-w-xl text-lg text-muted">{subtitle}</p>}
+<div class="mb-14 md:mb-20">
+  <h2 class="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance md:text-6xl">{title}</h2>
+  {subtitle && <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{subtitle}</p>}
 </div>

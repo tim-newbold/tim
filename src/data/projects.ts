@@ -1,68 +1,64 @@
 import type { ImageMetadata } from "astro";
 import ai1 from "../assets/images/ai1.png";
-import ai3 from "../assets/images/ai3.png";
 import lando from "../assets/images/lando.png";
-import nascar from "../assets/images/nascar.jpg";
-import flask from "../assets/images/flask.png";
-import food from "../assets/images/food.jpg";
 
 export type Project = {
   title: string;
   summary: string;
-  image: ImageMetadata;
-  alt: string;
-  tags: string[];
-  href?: string; // leave empty to show "Coming soon"
+  stack: string[];
+  href?: string; // leave empty to show "Code coming soon"
+  // Featured projects render as case studies. Fill in `result` with a headline metric when you have one.
+  featured?: {
+    image: ImageMetadata;
+    alt: string;
+    problem: string;
+    approach: string;
+    result?: string;
+  };
 };
 
-// Filter buttons are generated from the tags used below.
 export const projects: Project[] = [
+  {
+    title: "Formula One Result Prediction",
+    summary: "Formula One race outcome prediction using AI.",
+    stack: ["Python", "SQL", "Machine Learning", "Power BI"],
+    href: "https://github.com/tim-newbold/formula-one",
+    featured: {
+      image: lando,
+      alt: "Formula One car on track",
+      // DRAFT copy inferred from the stack: Tim to confirm.
+      problem: "Predict how a Formula One race will finish before the lights go out.",
+      approach: "Historical race data modeled in SQL, a machine learning model in Python, and the predictions explored in a Power BI dashboard.",
+    },
+  },
   {
     title: "Facial Emotion Detection Neural Net",
     summary: "CNN model trained to detect happy, sad, neutral, and surprise emotions.",
-    image: ai1,
-    alt: "Grid of facial expression samples from the emotion detection dataset",
-    tags: ["Python", "AI", "Machine Learning"],
+    stack: ["Python", "CNN", "Deep learning"],
     href: "https://github.com/tim-newbold/mit_cnn",
+    featured: {
+      image: ai1,
+      alt: "Illustration of a human face formed from circuit lines",
+      problem: "Classify a face as happy, sad, neutral, or surprised from a single image.",
+      approach: "A convolutional neural network trained on labeled facial expression images, built during MIT's Applied Data Science Program.",
+    },
   },
   {
     title: "Street Housing Neural Net",
     summary:
-      "Deep learning project classifying digits from natural street-level images using both Artificial and Convolutional Neural Networks.",
-    image: ai3,
-    alt: "House number digits from the SVHN dataset",
-    tags: ["Python", "AI", "Machine Learning"],
+      "Classifies digits from natural street-level images using both Artificial and Convolutional Neural Networks.",
+    stack: ["Python", "ANN", "CNN"],
     href: "https://github.com/tim-newbold/mit_elective",
-  },
-  {
-    title: "Formula One Result Prediction",
-    summary: "Formula One race outcome prediction using AI.",
-    image: lando,
-    alt: "Formula One car on track",
-    tags: ["Python", "Machine Learning", "AI", "Power BI", "SQL"],
-    href: "https://github.com/tim-newbold/formula-one",
   },
   {
     title: "NASCAR Result Forecasting",
     summary: "NASCAR race outcome prediction using AI.",
-    image: nascar,
-    alt: "NASCAR race cars",
-    tags: ["Python", "Machine Learning", "AI", "SQL"],
-  },
-  {
-    title: "My Personal Site",
-    summary: "The portfolio site you are visiting! Originally Flask, now rebuilt with Astro and a WebGL hero.",
-    image: flask,
-    alt: "Flask logo",
-    tags: ["Python", "Flask", "JavaScript", "HTML", "CSS"],
-    href: "https://github.com/tim-newbold/tim",
+    stack: ["Python", "SQL", "Machine Learning"],
   },
   {
     title: "FoodHub Order Analysis",
-    summary: "Data analysis: EDA and business insights.",
-    image: food,
-    alt: "Food delivery order",
-    tags: ["Python", "EDA", "PCA"],
+    summary: "Exploratory data analysis and business insights from food delivery orders.",
+    stack: ["Python", "EDA", "PCA"],
     href: "https://github.com/tim-newbold/mit_food_hub",
   },
 ];
