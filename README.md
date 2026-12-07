@@ -19,6 +19,8 @@ Project filter buttons are generated from the tags you use. Leave a project's `h
 
 ## Running locally
 
+Needs Node 22.23.4 or newer. The `.nvmrc` pins it per folder, so `nvm use` or `fnm use` here won't affect other projects.
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321
