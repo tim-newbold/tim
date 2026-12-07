@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Skills from "../components/Skills.astro";
+import Work from "../components/Work.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import { site } from "../data/site";
+---
+<Base>
+  <Header />
+  <main>
+    <Hero />
+    <Skills />
+    <Work />
+    <Projects />
+    <Contact />
+  </main>
+  <footer class="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-6 py-10 text-sm text-muted sm:flex-row">
+    <p>Created by {site.name}, {new Date().getFullYear()}.</p>
+    <p>Built with Astro and a WebGL gradient mesh</p>
+  </footer>
+</Base>
